@@ -10,7 +10,7 @@ import 'standings_rank_widget.dart';
 
 class StandingsUserRowWidget extends StatelessWidget {
   final StandingItemData item;
-
+    
   const StandingsUserRowWidget({
     super.key,
     required this.item,
@@ -23,7 +23,7 @@ class StandingsUserRowWidget extends StatelessWidget {
         if (item.userId != 0) {
           navigateTo(
             context,
-             CompetitorPredictionsPage(
+            CompetitorPredictionsPage(
               competitorId: item.userId.toInt(),
               competitorName: item.user,
             ),

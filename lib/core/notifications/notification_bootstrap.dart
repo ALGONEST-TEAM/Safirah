@@ -12,17 +12,26 @@ class NotificationBootstrap {
   Future<void> init({bool debug = true}) async {
     if (_bootstrapped) return;
 
-    // Firebase أولاً مع الخيارات الصحيحة لكل منصة
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+    try {
+      // Firebase أولاً مع الخيارات الصحيحة لكل منصة
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+      }
 
-    // Awesome Notifications (القنوات)
-    await AwesomeNotificationService.I.initialize(debug: debug);
+      // Awesome Notifications (القنوات)
+      await AwesomeNotificationService.I.initialize(debug: debug);
 
-    // Firebase Messaging (الاستماعات)
-    await FirebaseMessagingService.I.configure();
+      // Firebase Messaging (الاستماعات)
+      await FirebaseMessagingService.I.configure();
 
-    _bootstrapped = true;
+      _bootstrapped = true;
+    } catch (e, stack) {
+      if (debug) {
+        // ignore: avoid_print
+        print('⚠️ [NotificationBootstrap] Init failed: $e\n$stack');
+      }
+    }
   }
 }

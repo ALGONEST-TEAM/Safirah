@@ -18,7 +18,6 @@ class LeagueCardWidget extends ConsumerWidget {
     required this.leagueModel,
     required this.imageUrl,
   });
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     const cardBg = Colors.white;
@@ -32,6 +31,7 @@ class LeagueCardWidget extends ConsumerWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12.r),
         onTap: () {
+          print( leagueModel.syncId);
           final page = canEdit
               ? DetailsLeagueWidget(leagueSyncId: leagueModel.syncId)
               : (leagueModel.canWatch==false?DetailsLeagueUserPage(leagueSyncId: leagueModel.syncId)

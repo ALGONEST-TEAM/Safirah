@@ -278,7 +278,7 @@ class TeamAndPlayerRepository {
         final leaguePlayerSyncId = const Uuid().v7();
         print(
             'addLeaguePlayer called for invitation ${leagueInvitationPlayer.id} '
-            'with syncId $leaguePlayerSyncId');
+            'with syncId ${ leagueInvitationPlayer.leagueSyncId}');
 
         await local.addLeaguePlayer(
           LeaguePlayerModel(

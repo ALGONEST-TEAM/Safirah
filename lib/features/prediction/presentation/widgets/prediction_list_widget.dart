@@ -96,7 +96,7 @@ class _PredictionListWidgetState extends ConsumerState<PredictionListWidget> {
                   return ListView.builder(
                     controller: _scrollController,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    scrollCacheExtent: const ScrollCacheExtent.viewport(1.0),
+                  //  scrollCacheExtent: const ScrollCacheExtent.viewport(1.0),
                     padding: EdgeInsets.symmetric(horizontal: 12.w)
                         .copyWith(bottom: 46.h),
                     itemCount: flatItems.length +

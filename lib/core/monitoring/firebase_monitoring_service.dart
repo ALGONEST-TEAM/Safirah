@@ -75,6 +75,9 @@ class FirebaseMonitoringService {
 
   /// Initialize Firebase Crashlytics & Performance monitoring.
   static Future<void> init() async {
+    if (kDebugMode) {
+      print('⏳ [FirebaseMonitoringService]: Starting initialization...');
+    }
     try {
       // 1. Configure Crashlytics collection
       // Always enabled in release, and enabled in debug for testing if desired
@@ -153,12 +156,15 @@ class FirebaseMonitoringService {
       });
 
       if (kDebugMode) {
-        debugPrint(
+        print(
           '🔥 [FirebaseMonitoringService]: Crashlytics, Performance & Lag Detector initialized successfully.',
         );
       }
     } catch (e, stack) {
-      debugPrint('⚠️ [FirebaseMonitoringService] Init failed: $e\n$stack');
+      if (kDebugMode) {
+        // ignore: avoid_print
+        print('⚠️ [FirebaseMonitoringService] Init failed: $e\n$stack');
+      }
     }
   }
 
@@ -271,14 +277,18 @@ class FirebaseMonitoringService {
     try {
       throw StateError('اختبار فايربيس التجريبي: تم الاتصال بنجاح من تطبيق سافرة!');
     } catch (exception, stack) {
-      debugPrint('📤 [FirebaseMonitoringService]: Dispatching test error to Crashlytics...');
+      if (kDebugMode) {
+        print('📤 [FirebaseMonitoringService]: Dispatching test error to Crashlytics...');
+      }
       await _crashlytics.recordError(
         exception,
         stack,
         reason: 'Firebase Setup Verification',
         fatal: false,
       );
-      debugPrint('✅ [FirebaseMonitoringService]: Test error dispatched to Firebase successfully!');
+      if (kDebugMode) {
+        print('✅ [FirebaseMonitoringService]: Test error dispatched to Firebase successfully!');
+      }
     }
   }
 }

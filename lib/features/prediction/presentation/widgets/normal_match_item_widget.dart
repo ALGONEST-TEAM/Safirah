@@ -108,7 +108,7 @@ class NormalMatchItemWidget extends StatelessWidget {
               ],
             ),
             if (canPredict) ...[
-              6.h.verticalSpace,
+              2.h.verticalSpace,
               _PredictButton(
                 item: item,
                 leagueName: leagueName,

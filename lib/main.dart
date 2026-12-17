@@ -32,6 +32,8 @@ import 'features/shop/productManagement/detailsProducts/data/model/paginated_pro
 import 'features/shop/productManagement/detailsProducts/data/model/product_data.dart';
 import 'features/shop/shoppingBag/cart/presentation/riverpod/cart_riverpod.dart';
 import 'generated/l10n.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'services/auth/auth.dart';
 import 'features/authorization/authorization_sync_runner.dart';
 import 'core/deep_links/deep_link_service.dart';
@@ -44,8 +46,33 @@ void main() async {
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
-  await NotificationBootstrap.I.init(debug: kDebugMode);
+
+  // 1. Explicit Firebase Core Initialization
+  try {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
+    if (kDebugMode) {
+      print('✅ [FirebaseCore]: Firebase initialized successfully.');
+    }
+  } catch (e, stack) {
+    if (kDebugMode) {
+      print('⚠️ [FirebaseCore] initializeApp error: $e\n$stack');
+    }
+  }
+
+  // 2. Initialize Crashlytics & Performance Monitoring
   await FirebaseMonitoringService.init();
+
+  // 3. Dispatch a real non-fatal test error in debug mode to verify Firebase Console
+  if (kDebugMode) {
+    await FirebaseMonitoringService.testCrashReporting();
+  }
+
+  // 4. Initialize notifications asynchronously without blocking app launch
+  unawaited(NotificationBootstrap.I.init(debug: kDebugMode));
 
   RemoteRequest.initDio();
   await Hive.initFlutter();

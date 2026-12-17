@@ -37,6 +37,7 @@ class MatchH2hContentWidget extends StatelessWidget {
       physics: const BouncingScrollPhysics(),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       child: Container(
+       
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
@@ -50,7 +51,7 @@ class MatchH2hContentWidget extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  // Home Team (Right side in RTL)
+                  //Home Team (Right side in RTL)
                   Column(
                     children: [
                       Row(

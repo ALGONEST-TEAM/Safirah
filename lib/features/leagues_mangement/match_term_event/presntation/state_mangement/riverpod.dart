@@ -457,8 +457,8 @@ class MatchTermCounterNotifier extends StateNotifier<DataState<CounterData>> {
       );
      // referee
       // if (_isPaused) return;
-      if (!state.data.alertShown && newElapsed >= (baseDuration - 1) * 60) {
-      //  if (!state.data.alertShown && newElapsed >= (baseDuration - 1)) {
+      //if (!state.data.alertShown && newElapsed >= (baseDuration - 1) * 60) {
+       if (!state.data.alertShown && newElapsed >= (baseDuration - 1)) {
         state = state.copyWith(
           state: States.loaded,
           data: state.data.copyWith(alertShown: true),
@@ -492,8 +492,8 @@ class MatchTermCounterNotifier extends StateNotifier<DataState<CounterData>> {
       }
 
       // 🎯 تحقق من نهاية الوقت الكلي (الرسمي + الإضافي)
-  //   if (newElapsed >= (baseDuration + additional)) {
-      if (newElapsed >= (baseDuration + additional) * 60) {
+     if (newElapsed >= (baseDuration + additional)) {
+  //    if (newElapsed >= (baseDuration + additional) * 60) {
         await _finishCurrentTerm(roundSyncId, leagueSyncId, currentTerm);
       }
     });
